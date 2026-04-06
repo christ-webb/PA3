@@ -33,3 +33,21 @@ python3 src/main.py tests/example1.in
 
 ### Question 2
 
+### Question 3
+```Bash
+Hvlcs(strA, strB, scoreMap):
+    m = length(strA)
+    n = length(strB)
+    OPT(i, 0) = 0 for i = 0 to m
+    OPT(0, j) = 0 for j = 0 to n
+
+    for i from 1 to m:
+        for j from 1 to n:
+            if strA[i-1] == strB[j-1]:
+                val = scoreMap.get(strA[i-1])
+                OPT[i][j] = OPT[i-1][j-1] + val
+            else:
+                OPT[i][j] = max(OPT[i-1][j], OPT[i][j-1])
+
+    return OPT[m][n]
+```
