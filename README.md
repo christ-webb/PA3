@@ -1,4 +1,4 @@
-# COP4533 - PA2
+# COP4533 - PA3
 ## Programming Assignment 3: Highest Value Longest Common Sequence
 
 ### Team Members
@@ -32,6 +32,23 @@ python3 src/main.py tests/example1.in
 ![HVLCS Runtime Graph](image.png)
 
 ### Question 2
+**Definition:** Let dp[i][j] represent the maximum total value of a common subsequence between the prefix of strA of length i (from index 0 to i-1) and the prefix of strB of length j (from index 0 to j-1).
+
+dp[i][j] = 
+  0                                if i = 0 or j = 0
+  dp[i-1][j-1] + scoreMap[strA[i-1]]  if strA[i-1] == strB[j-1]
+  max(dp[i-1][j], dp[i][j-1])      if strA[i-1] != strB[j-1]
+
+**Base Cases:**
+- dp[0][j] = 0: If strA is an empty string, the value of any common subsequence is 0. 
+- dp[i][0] = 0: If strB is an empty string, the value of any common subsequence is 0.
+
+**Proof of Correctness**
+The recurrence is correct because it builds the optimal solution from smaller subproblems.
+- If the characters at the current positions match, we achieve the highest value by including this character in the subsequence. The remaining best value is dp[i-1][j-1].
+- If the characters at the current positions do not match, the optimal solution cannot include both characters at these indices and thus skips at least one of them. The best of them is the maximum of the two resulting subproblems
+- By iterating through all combinations of i and j, we fill the entire table. The final answer is stored in dp[m][n] which represents the maximum value for the complete versions of both strings. 
+
 
 ### Question 3
 ```Bash
@@ -51,3 +68,5 @@ Hvlcs(strA, strB, scoreMap):
 
     return OPT[m][n]
 ```
+
+The runtime of this algorithm is O(m * n)
