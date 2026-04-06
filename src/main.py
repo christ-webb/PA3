@@ -35,7 +35,7 @@ def loadFile(path):
         k = int(f.readline().strip())
         
         vals = {}
-        for idx in range(k):
+        for i in range(k):
             row = f.readline().split()
             if len(row) == 2:
                 char, score = row[0], int(row[1])
@@ -47,20 +47,20 @@ def loadFile(path):
         return a, b, vals
 
 if __name__ == "__main__":
-    root = Path(__file__).parent.parent
-    data = root / "data"
+    if len(sys.argv) < 2:
+        print("Usage: python main.py <path_to_input_file>")
+        sys.exit(1)
+    
+    filePath = Path(sys.argv[1])
     
     try:
-        name = input("Enter filename: ")
-        path = data / name
-        
-        wordA, wordB, pointMap = loadFile(path)
+        wordA, wordB, pointMap = loadFile(filePath)
         total, res = solveHvlcs(wordA, wordB, pointMap)
 
         print(total)
         print(res)
         
     except FileNotFoundError:
-        print("File not found.")
+        print(f"Error: File '{filePath}' not found.")
     except Exception as e:
         print(f"Error: {e}")
